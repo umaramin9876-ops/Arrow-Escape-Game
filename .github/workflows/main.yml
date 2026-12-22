@@ -1,0 +1,44 @@
+
+name: Build Arrow Escape APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'arrow-escape (1).zip'
+      - '.github/workflows/main.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Extract game ZIP
+        run: |
+          mkdir -p project
+          unzip -q "arrow-escape (1).zip" -d project
+
+      - name: Build Debug APK
+        working-directory: project
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Arrow-Escape-APK
+          path: project/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
