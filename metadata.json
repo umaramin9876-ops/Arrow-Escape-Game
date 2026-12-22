@@ -1,0 +1,6 @@
+{
+  "name": "Arrow Escape",
+  "description": "A clean minimal arrow-maze puzzle game with 1000 unique board silhouettes across Find the Free Path, Clear the Board, and Tap Away Arrows modes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
